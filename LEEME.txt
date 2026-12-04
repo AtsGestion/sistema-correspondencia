@@ -1,0 +1,33 @@
+SC-CAD · Sistema de Correspondencia (sitio web con ingreso seguro)
+====================================================================
+
+QUÉ CONTIENE
+  index.html            Página con la pantalla de ingreso
+  ingreso.js            Control de ingreso (usuario, contraseña, bloqueo, inactividad)
+  acceso.js             Cuentas de acceso cifradas (no contiene contraseñas)
+  app.cifrado.js        El aplicativo completo, cifrado con AES-256
+  qrcode.js, JsBarcode.all.min.js, jszip.min.js, pdf-lib.min.js,
+  pdf.min.js, pdf.worker.min.js   Librerías de código abierto
+
+CÓMO PUBLICARLO
+  Suba TODOS los archivos juntos, en la raíz del repositorio o de la carpeta del sitio,
+  sin subcarpetas. En GitHub: Add file > Upload files > arrastre los archivos > Commit changes.
+
+SEGURIDAD
+  - Sin usuario y contraseña válidos el aplicativo no se puede leer: el código y el
+    contenido del pliego viajan cifrados aunque el repositorio sea público.
+  - La contraseña se verifica en el propio equipo con PBKDF2 (600.000 iteraciones);
+    nunca se envía por internet.
+  - 5 intentos fallidos bloquean el ingreso 5 minutos en ese equipo.
+  - La sesión se cierra a los 15 minutos sin actividad y al cerrar la pestaña.
+  - Los datos y documentos que cada usuario registra quedan cifrados en su navegador.
+
+USUARIOS Y CONTRASEÑAS
+  El administrador los gestiona en Administración > Usuarios y acceso:
+  1. Agrega usuarios o cambia contraseñas.
+  2. Pulsa "Generar acceso.js".
+  3. Sube ese acceso.js a GitHub reemplazando el anterior.
+
+IMPORTANTE
+  Si el repositorio tuvo antes la versión sin cifrar, el historial de GitHub la conserva.
+  Elimine ese repositorio y créelo de nuevo antes de subir esta versión.

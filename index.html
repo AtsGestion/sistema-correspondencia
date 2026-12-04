@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>SC-CAD Correspondencia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='5' y='5' width='22' height='22' fill='none' stroke='%23FEBC11' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23FEBC11'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de control documental, firme y sobria, que transmite seguridad.
+   IDEA: la carpeta de archivo y el sello de radicado: pestañas de carpeta para navegar, sellos para los consecutivos.
+   PICTURE: el aplicativo bajo una franja negra; la pestaña amarilla abre la carpeta del grupo y su franja lista los módulos.
+   COLOUR and TYPE: negro #000 dominante, amarillo corporativo Pantone 7409 C #FEBC11 como carpeta y acción; Archivo ancha y condensada + IBM Plex Mono para consecutivos.
+   LAYOUT: cabecera negra con pestañas por línea de servicio, franja amarilla de módulos, trabajo a todo el ancho con esquinas rectas y sombras duras. */
+:root{color-scheme:light dark;--y:#FEBC11;--bg:light-dark(#EDECE6,#0C0C0C);--panel:light-dark(#FFFFFF,#161616);--ink:light-dark(#0A0A0A,#F1F0EC);--mut:light-dark(#5B5A55,#A6A59F);--line:light-dark(#D2D1CB,#2E2E2E);--soft:light-dark(#F5F4EF,#1F1F1F);--tint:light-dark(#FFF3CF,#2B2306);--ok:light-dark(#1B7A47,#5BCB93);--bad:light-dark(#C62828,#FF7A6E);--warn:light-dark(#7A5600,#FEBC11);--coral:#E5483B;--g2:light-dark(#0A0A0A,#FEBC11);--lime:var(--tint)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,"Arial Narrow",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",Arial,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,3.4vw,42px);font-weight:800;font-stretch:118%;letter-spacing:-.01em}h2{font-size:19px;font-weight:800;font-stretch:108%}h3{font-size:15px;font-weight:800}
+a{color:var(--g2);text-underline-offset:3px}button,input,select,textarea{font:inherit;color:inherit}
+.mono,td.n,.kpi strong{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="bloqueado">
+<style>body.bloqueado>.tape,body.bloqueado>.top,body.bloqueado>.navM,body.bloqueado>main{display:none}
+.gate{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--bg)}
+.gate-l{position:relative;overflow:hidden;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(24px,4vw,56px) clamp(24px,4vw,56px) 70px}
+.gate-l::after{content:"";position:absolute;inset:auto 0 0 0;height:24px;background:repeating-linear-gradient(-45deg,var(--y) 0 18px,#000 18px 36px)}
+.gate-marca{display:flex;gap:14px;align-items:center}.gate-marca svg{flex:none}
+.gate-marca b{display:block;font:900 clamp(30px,3.6vw,44px)/1 Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:125%}.gate-marca b i{color:var(--y);font-style:normal}
+.gate-marca span{display:block;color:#b9b8b2;font-size:14px;margin-top:6px}
+.sello{align-self:flex-start;margin-inline-start:8px;max-width:calc(100% - 24px);border:5px solid var(--y);box-shadow:inset 0 0 0 4px #000,inset 0 0 0 7px var(--y);color:var(--y);padding:22px 30px 20px;transform:rotate(-5deg);font:900 clamp(30px,3.5vw,52px)/.92 Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:122%;text-transform:uppercase}
+.sello small{display:block;margin-top:12px;font:600 clamp(13px,1.2vw,15px)/1.35 "IBM Plex Mono",monospace;text-transform:none}
+.gate-hechos{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:15px;color:#dcdbd6;max-width:52ch}
+.gate-hechos li{display:flex;gap:11px;align-items:baseline}.gate-hechos li::before{content:"";flex:none;width:10px;height:10px;background:var(--y)}
+.gate-r{width:100%;max-width:540px;justify-self:center;align-self:center;padding:clamp(28px,5vw,64px) clamp(20px,4vw,48px)}
+.gate-r h1{font-size:clamp(34px,3.8vw,48px)}.gate-r .lead{color:var(--mut);margin:10px 0 26px}
+.gate-pw{display:flex}.gate-pw input{flex:1}.gate-pw button{flex:none;min-height:44px;padding:0 14px;border:1.5px solid light-dark(#8e8d87,#4a4a4a);border-inline-start:0;background:var(--soft);color:var(--ink);font:700 14px Archivo,Arial,sans-serif;cursor:pointer}
+#gBtn{width:100%;margin-top:20px;min-height:54px;font-size:17px}
+.gate-msg{min-height:24px;margin:16px 0 6px;font-weight:600}.gate-msg.malo{color:var(--bad)}
+.gate noscript{display:block;margin-top:12px;color:var(--bad);font-weight:700}
+@media(max-width:820px){.gate{grid-template-columns:minmax(0,1fr)}.gate-l{padding-bottom:52px}.sello{font-size:32px;padding:14px 20px}.gate-hechos{font-size:14px}}
+</style>
+<div id="gate" class="gate">
+  <section class="gate-l">
+    <div class="gate-marca"><svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" fill="none" stroke="#FEBC11" stroke-width="3"/><rect x="9" y="9" width="22" height="22" fill="#FEBC11"/><path d="M13 16h14M13 20h14M13 24h9" stroke="#000" stroke-width="2.4"/></svg><div><b>SC<i>/</i>CAD</b><span>Sistema de Correspondencia · Centro de Administración Documental</span></div></div>
+    <div class="sello">Acceso<br>restringido<small>Solo personal autorizado del CAD</small></div>
+    <ul class="gate-hechos">
+      <li>El aplicativo está cifrado con AES-256: sin una contraseña válida no se puede leer ni ejecutar.</li>
+      <li>La contraseña nunca sale de este equipo; se verifica con 600.000 iteraciones de PBKDF2.</li>
+      <li>Cinco intentos fallidos bloquean el ingreso durante 5 minutos.</li>
+      <li>La sesión se cierra sola tras 15 minutos sin actividad y al cerrar la pestaña.</li>
+    </ul>
+  </section>
+  <form class="gate-r" id="gForm" autocomplete="on">
+    <h1>Ingreso seguro</h1>
+    <p class="lead">Use las credenciales que le asignó el administrador del CAD.</p>
+    <label class="f">Usuario<input id="gUsuario" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label class="f" style="margin-top:14px">Contraseña<span class="gate-pw"><input id="gClave" type="password" name="password" autocomplete="current-password" required><button type="button" id="gVer" aria-pressed="false">Mostrar</button></span></label>
+    <button class="btn pri" id="gBtn">Ingresar</button>
+    <p class="gate-msg" id="gMsg" role="alert"></p>
+    <p class="small mut" id="gUlt"></p>
+    <p class="small mut">Cada ingreso e intento fallido queda registrado en este equipo.</p>
+    <noscript>Este sitio necesita JavaScript habilitado.</noscript>
+  </form>
+</div>
+
+<style>
+.tape{height:6px;background:repeating-linear-gradient(-45deg,var(--y) 0 12px,#000 12px 24px)}
+.top{background:#000;color:#fff}
+.bar1{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px max(2vw,14px) 8px}
+.brand{display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none}
+.brand svg{flex:none}.brand b{display:block;font:900 23px/1 Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:.01em}.brand b i{color:var(--y);font-style:normal}
+.brand small{display:block;font:500 13px Archivo,Arial,sans-serif;color:#bdbcb6;margin-top:4px}
+.ctx{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-inline-start:auto}
+.csel{display:flex;flex-direction:column;gap:2px;font:600 12px Archivo,Arial,sans-serif;color:#a3a29c}
+.ctx select{background:#141414;color:#fff;border:1px solid #3c3c3c;border-radius:0;padding:6px 8px;font:500 14px Archivo,Arial,sans-serif;max-width:250px;min-height:38px}
+.pill{display:inline-flex;gap:7px;align-items:center;min-height:38px;padding:4px 10px;border:1px solid #333;font:600 13px Archivo,Arial,sans-serif;color:#e8e7e2;white-space:nowrap}
+.pill i{width:9px;height:9px;background:var(--y)}.pill.off i{background:var(--coral)}
+.who{display:flex;align-items:center;gap:9px;min-height:38px;padding:3px 12px 3px 3px;border:1px solid #333}.who[hidden]{display:none}
+.who b{width:32px;height:32px;background:var(--y);color:#000;display:grid;place-items:center;font:800 14px Archivo,Arial,sans-serif}
+.who span{font:700 13px/1.2 Archivo,Arial,sans-serif}.who small{display:block;color:#a3a29c;font-weight:500}
+.salir{background:none;border:1px solid var(--y);color:var(--y);font:700 13px Archivo,Arial,sans-serif;padding:7px 14px;min-height:38px;cursor:pointer}.salir:hover{background:var(--y);color:#000}.salir[hidden]{display:none}
+.tabsG{display:flex;gap:4px;padding:8px max(2vw,14px) 0;overflow-x:auto}
+.tabsG button{flex:none;position:relative;background:#1c1c1c;color:#d9d8d2;border:0;font:700 14px Archivo,Arial,sans-serif;font-stretch:110%;padding:11px 22px 9px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);cursor:pointer;white-space:nowrap;min-height:42px}
+.tabsG button:hover{background:#2a2a2a}.tabsG button.on{background:var(--y);color:#000}
+.tabsG button s{text-decoration:none;margin-inline-start:7px;background:var(--coral);color:#fff;font:600 12px "IBM Plex Mono",monospace;padding:0 5px}
+.navM{position:sticky;top:0;z-index:19;background:var(--y);display:flex;gap:3px;padding:7px max(2vw,14px);overflow-x:auto;border-bottom:2px solid #000}
+.navM a{display:flex;gap:7px;align-items:center;padding:7px 12px;min-height:38px;color:#000;text-decoration:none;font:600 14px Archivo,Arial,sans-serif;white-space:nowrap;border:1.5px solid transparent;flex:none}
+.navM a:hover{border-color:#000}.navM a.on{background:#000;color:var(--y)}
+.navM a b{background:#000;color:var(--y);font:600 12px "IBM Plex Mono",monospace;padding:0 6px}.navM a.on b{background:var(--y);color:#000}
+main{padding:22px max(2vw,14px) 70px;max-width:1360px;margin:0 auto}
+html{scroll-padding-top:70px}
+.crumb{font:600 13px Archivo,Arial,sans-serif;color:var(--mut);margin-bottom:8px}.crumb b{color:var(--ink);background:var(--y);color:#000;padding:1px 7px;margin-inline-end:6px}
+@media(max-width:860px){.ctx{margin-inline-start:0;width:100%}.csel{flex:1 1 140px}.ctx select{max-width:none;width:100%}.brand small{display:none}}
+</style>
+<div class="tape" aria-hidden="true"></div>
+<header class="top">
+  <div class="bar1">
+    <a class="brand" href="#tablero" aria-label="SC-CAD, ir al tablero"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" fill="none" stroke="#FEBC11" stroke-width="3"/><rect x="9" y="9" width="22" height="22" fill="#FEBC11"/><path d="M13 16h14M13 20h14M13 24h9" stroke="#000" stroke-width="2.4"/></svg><span><b>SC<i>/</i>CAD</b><small>Sistema de Correspondencia · Cliente COMCEL S.A.</small></span></a>
+    <div class="ctx">
+      <label class="csel">Ventanilla<select id="selVent" aria-label="Ventanilla activa"></select></label>
+      <label class="csel" id="wrapRol">Perfil<select id="selRol" aria-label="Perfil"></select></label>
+      <span class="who" id="who" hidden></span>
+      <span class="pill off" id="pillDb"><i></i><span>Conectando…</span></span>
+      <span class="pill off" id="pillIa"><i></i><span>IA</span></span>
+      <button class="salir" id="btnSalir" hidden>Salir</button>
+    </div>
+  </div>
+  <nav class="tabsG" id="navG" aria-label="Líneas de servicio"></nav>
+</header>
+<nav class="navM" id="nav" aria-label="Módulos"></nav>
+<main id="view"><h1>Cargando el aplicativo…</h1><p>Preparando módulos de correspondencia, archivo y servicios.</p></main>
+<style>
+.head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.head p{margin:8px 0 0;color:var(--mut);max-width:80ch}
+.card{background:var(--panel);border:1px solid var(--line);padding:18px;margin-bottom:16px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.kpi{position:relative;background:var(--panel);border:1px solid var(--line);padding:12px 14px 10px}
+.kpi::after{content:"";position:absolute;top:-1px;right:-1px;width:12px;height:12px;background:var(--line)}.kpi.bad::after{background:var(--coral)}.kpi.ok::after{background:var(--ok)}.kpi.warn::after{background:var(--y)}
+.kpi span{display:block;font-size:13px;font-weight:600;color:var(--mut);padding-inline-end:14px}
+.kpi strong{display:block;font:800 clamp(28px,3.4vw,40px)/1 Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:72%;margin:8px 0}
+.kpi em{display:block;font-style:normal;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.kpi.bad strong{color:var(--bad)}.kpi.ok strong{color:var(--ok)}.kpi.warn strong{color:var(--warn)}
+.board{background:#000;padding:14px;margin-bottom:16px;border-bottom:5px solid var(--y)}
+@media(max-width:600px){.board .g4{grid-template-columns:repeat(2,minmax(0,1fr))}.board .kpi strong{font-size:28px}.pill{min-height:32px;font-size:12px}}
+.board .kpi{background:#0b0b0b;border-color:#2a2a2a;color:#fff}.board .kpi span,.board .kpi em{color:#b5b4ae}.board .kpi em{border-color:#333}.board .kpi strong{color:var(--y)}.board .kpi.bad strong{color:#FF7A6E}.board .kpi.ok strong{color:#7FE0A8}.board .kpi::after{background:#333}.board .kpi.bad::after{background:var(--coral)}.board .kpi.ok::after{background:#7FE0A8}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}
+label.f input,label.f select,label.f textarea,.in{border:1.5px solid light-dark(#8e8d87,#4a4a4a);background:light-dark(#fff,#0f0f0f);border-radius:0;padding:9px 10px;font:400 16px Archivo,Arial,sans-serif;min-height:44px;width:100%}
+label.f input:focus,label.f select:focus,label.f textarea:focus,.in:focus{border-color:var(--ink);outline:3px solid var(--y);outline-offset:0}
+textarea{resize:vertical}label.f small{font-weight:400;color:var(--mut)}
+label.ck{display:flex;gap:9px;align-items:flex-start;font-size:14px}label.ck input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:light-dark(#000,#FEBC11)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:0;background:var(--panel);color:var(--ink);font:700 14px Archivo,Arial,sans-serif;font-stretch:106%;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn.pri{background:var(--y);color:#000;border-color:#000}.btn.sm{min-height:34px;padding:4px 10px;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
+.btn.dan{color:var(--bad);border-color:var(--bad);box-shadow:3px 3px 0 var(--bad)}.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{display:inline-block;padding:1px 8px;border:1.5px solid var(--ink);font-size:12.5px;font-weight:700;white-space:nowrap;background:var(--panel)}
+.chip.critica,.chip.bad{background:var(--coral);border-color:var(--coral);color:#fff}.chip.alta,.chip.warn{background:var(--y);border-color:#000;color:#000}.chip.ok{background:#000;border-color:#000;color:var(--y)}.chip.lime{background:var(--tint);border-color:var(--y)}
+.dot{display:inline-block;width:10px;height:10px;margin-inline-end:7px;vertical-align:middle;background:var(--ok)}.dot.warn{background:var(--y);box-shadow:0 0 0 1px #000}.dot.bad{background:var(--coral)}.dot.mut{background:#9a9a94}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:start;padding:8px;font-size:13px;font-weight:700;white-space:nowrap;color:var(--mut);border-bottom:1px solid var(--line)}
+table.t thead th{background:#000;color:#fff;border:0;padding:9px 8px}
+table.t td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t tr.clk{cursor:pointer}table.t tr.clk:hover td,table.t tr.clk:focus td{background:var(--tint)}
+td.n,th.n{text-align:end;white-space:nowrap}td.n{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.id{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px;white-space:nowrap}.scroll{overflow-x:auto}.mut{color:var(--mut)}.small{font-size:13px}.mono{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.tabs{display:flex;gap:3px;overflow-x:auto;border-bottom:3px solid var(--y);margin-bottom:16px}
+.tabs button{flex:none;border:0;background:light-dark(#d9d8d2,#252525);color:var(--ink);padding:10px 18px 8px;font:700 14px Archivo,Arial,sans-serif;cursor:pointer;white-space:nowrap;min-height:42px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 100%,0 100%)}
+.tabs button:hover{background:light-dark(#cfcec7,#2f2f2f)}.tabs button.on{background:var(--y);color:#000}
+.bar{height:12px;background:var(--soft);border:1px solid var(--line)}.bar i{display:block;height:100%;background:var(--g2)}
+.hb{display:grid;grid-template-columns:minmax(90px,30%) minmax(0,1fr) 72px;gap:8px;align-items:center;font-size:13px;margin:6px 0}.hb .n{font-family:"IBM Plex Mono",monospace;text-align:end}
+.note{background:var(--tint);border-inline-start:4px solid var(--y);padding:10px 12px;font-size:14px}.note.bad{background:light-dark(#FDE4E1,#3a1714);border-inline-start-color:var(--coral)}
+.empty{padding:30px;text-align:center;color:var(--mut);border:2px dashed var(--line)}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--ink);margin-inline-start:6px}
+.tl li{position:relative;padding:0 0 13px 18px}.tl li::before{content:"";position:absolute;inset-inline-start:-7px;top:5px;width:12px;height:12px;background:var(--y);border:2px solid #000}
+.tl time{font-size:13px;color:var(--mut);display:block;font-family:"IBM Plex Mono",monospace}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px;font-weight:700}.stack td:empty{display:none}}
+</style>
+<style>
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:flex-start;justify-content:center;padding:4vh 14px;z-index:50;overflow:auto}
+.modal.open{display:flex}.dlg{background:var(--panel);border:2px solid #000;box-shadow:10px 10px 0 var(--y);max-width:900px;width:100%;padding:20px}
+.dlg header{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.toasts{position:fixed;inset-inline-end:14px;bottom:14px;display:flex;flex-direction:column;gap:8px;z-index:60}
+.toast{background:#000;color:#fff;padding:11px 14px 11px 12px;border-inline-start:6px solid var(--y);max-width:380px;box-shadow:4px 4px 0 var(--y);font-size:14px}.toast.bad{border-inline-start-color:var(--coral);box-shadow:4px 4px 0 var(--coral)}
+.sticker{display:inline-grid;grid-template-columns:auto auto;gap:8px 12px;border:2.5px solid #000;background:#fff;color:#000;padding:10px 12px;font:12px/1.35 Archivo,Arial,sans-serif;max-width:100%}
+.sticker b{font:600 16px "IBM Plex Mono",monospace}.sticker .qr svg{width:88px;height:88px;display:block}.sticker .bc{grid-column:1/-1}.sticker .bc svg{width:100%;height:46px}
+.drop{border:2px dashed light-dark(#8e8d87,#555);padding:18px;text-align:center;color:var(--mut)}.drop.over{border-color:#000;background:var(--tint)}
+.sig{border:1.5px solid var(--ink);background:#fff;touch-action:none;width:100%;height:140px}
+.arch svg{width:100%;height:auto}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dlg" id="dlg"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="qrcode.js"></script>
+<script src="JsBarcode.all.min.js"></script>
+<script src="acceso.js"></script>
+<script src="app.cifrado.js"></script>
+<script src="ingreso.js"></script>
+</body>
+</html>
