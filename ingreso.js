@@ -3,7 +3,8 @@
    llave derivada de su contraseña (PBKDF2-SHA-256, 600.000 iteraciones) en acceso.js. Sin una contraseña válida no
    hay forma de leer el código ni los datos. La contraseña nunca sale del equipo. */
 (() => {
-  const TIEMPO = (window.SCCAD_INACTIVIDAD_MIN || 15) * 60000, MAX_INTENTOS = 5, BLOQUEO = 5 * 60000;
+  /* Inactividad: 15 minutos. Tiempo máximo de conexión: 8 horas (una jornada). Al actualizar o reabrir la página la sesión se cierra. */
+  const TIEMPO = (window.SCCAD_INACTIVIDAD_MIN || 15) * 60000, MAX_CONEXION = (window.SCCAD_CONEXION_MAX_MIN || 480) * 60000, MAX_INTENTOS = 5, BLOQUEO = 5 * 60000;
   const te = new TextEncoder(), td = new TextDecoder(), S = crypto.subtle;
   const b64 = u => { let s = ""; const a = new Uint8Array(u); for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode.apply(null, a.subarray(i, i + 32768)); return btoa(s); };
   const ub64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -36,8 +37,9 @@
       if (!c) throw 0;
       const datos = JSON.parse(td.decode(await des(dk, c)));
       ls.set("sccad-bloqueo", { n: 0, hasta: 0 }); registrar(usuario, true);
+      /* La llave queda solo en memoria: en sessionStorage va una marca sin llave, para saber si la página se actualizó */
       const ses = { usuario: datos.usuario, nombre: datos.nombre, rol: datos.rol, k: datos.k, t: Date.now(), ini: Date.now() };
-      ss.set("sccad-ses", ses); await abrir(ses);
+      ss.set("sccad-ses", { usuario: ses.usuario, t: ses.t, ini: ses.ini }); await abrir(ses);
     } catch (e) {
       registrar(usuario, false); const n = bq.n + 1;
       if (n >= MAX_INTENTOS) { ls.set("sccad-bloqueo", { n: 0, hasta: Date.now() + BLOQUEO }); aviso("Demasiados intentos fallidos: el acceso queda bloqueado 5 minutos en este equipo."); }
@@ -51,7 +53,9 @@
     catch (e) { ss.del("sccad-ses"); aviso("La versión publicada cambió: ingrese de nuevo."); return; }
     window.SCCAD_SESION = Object.freeze({ usuario: ses.usuario, nombre: ses.nombre, rol: ses.rol, desde: ses.ini });
     window.SCCAD_CIFRA = Object.freeze({ enc: b => cif(K, b), dec: o => des(K, o) });
-    window.SCCAD_SALIR = motivo => { ss.del("sccad-ses"); if (motivo) ss.set("sccad-msg", motivo); location.replace(location.pathname); };
+    const duracion = () => { const L = ls.get("sccad-ingresos", []), i = L.findIndex(x => x.ok && x.u === normU(ses.usuario) && !x.dur); if (i >= 0) { L[i].dur = Date.now() - ses.ini; ls.set("sccad-ingresos", L); } };
+    addEventListener("pagehide", duracion);
+    window.SCCAD_SALIR = (motivo = "Sesión cerrada. Para volver, ingrese de nuevo.") => { duracion(); ss.del("sccad-ses"); if (motivo) ss.set("sccad-msg", motivo); try { if (typeof Store !== "undefined") Store._flush(); } catch (e) { } location.replace(location.pathname); };
     window.SCCAD_ACCESO_ADMIN = ses.rol === "Administrador" ? Object.freeze({
       async listar() { return JSON.parse(td.decode(await des(K, A.lista))); },
       async generar(usuarios, nuevas) {
@@ -66,17 +70,35 @@
         return "/* SC-CAD · cuentas de acceso cifradas (" + new Date().toISOString() + "). No contiene contraseñas. */\nwindow.SCCAD_ACCESO = " + JSON.stringify({ v: 1, iter: A.iter, senuelo: A.senuelo, lista, cuentas }) + ";\n";
       }
     }) : null;
-    let ultimo = Date.now();
-    const toque = () => { const now = Date.now(); if (now - ultimo > 20000) { ultimo = now; const s = ss.get("sccad-ses"); if (s) { s.t = now; ss.set("sccad-ses", s); } } };
+    /* Tiempo de conexión visible en la cabecera, con aviso un minuto antes del cierre */
+    let ultimo = Date.now(), guardado = 0, avisado = false;
+    const toque = () => { const now = Date.now(); ultimo = now; if (now - guardado > 20000) { guardado = now; const s = ss.get("sccad-ses"); if (s) { s.t = now; ss.set("sccad-ses", s); } } if (avisado && MAX_CONEXION - (now - ses.ini) > 60000) cerrarAviso(); };
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(e => addEventListener(e, toque, { passive: true }));
-    setInterval(() => { const s = ss.get("sccad-ses"); if (!s || Date.now() - Math.max(s.t, ultimo) > TIEMPO) window.SCCAD_SALIR("Sesión cerrada por inactividad. Ingrese de nuevo."); }, 15000);
+    const fmt = ms => { const x = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60), sg = x % 60; return h ? `${h}:${String(m).padStart(2, "0")}:${String(sg).padStart(2, "0")}` : `${m}:${String(sg).padStart(2, "0")}`; };
+    const pill = document.createElement("span"); pill.className = "pill reloj"; pill.id = "pillT"; pill.setAttribute("role", "timer"); pill.innerHTML = "<i></i><span></span>";
+    const salirBtn = $("#btnSalir"); if (salirBtn) salirBtn.before(pill); else document.body.append(pill);
+    const av = document.createElement("div"); av.className = "ses-aviso"; av.hidden = true; av.setAttribute("role", "alertdialog"); av.setAttribute("aria-labelledby", "sesAvT");
+    av.innerHTML = `<b id="sesAvT">Su sesión está por cerrarse</b><p id="sesAvP"></p><div class="row"><button class="btn pri sm" id="sesAvB">Seguir conectado</button><button class="btn sm" id="sesAvS">Cerrar sesión</button></div>`; document.body.append(av);
+    const cerrarAviso = () => { av.hidden = true; avisado = false; };
+    av.querySelector("#sesAvB").onclick = () => { toque(); cerrarAviso(); };
+    av.querySelector("#sesAvS").onclick = () => window.SCCAD_SALIR("Sesión cerrada por el usuario.");
+    const tic = () => {
+      const now = Date.now(), con = now - ses.ini, rIna = TIEMPO - (now - ultimo), rMax = MAX_CONEXION - con, r = Math.min(rIna, rMax);
+      pill.lastElementChild.textContent = `Conexión ${fmt(con)} · cierra en ${fmt(r)}`;
+      pill.title = `Sesión iniciada a las ${new Date(ses.ini).toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" })}. Se cierra tras ${TIEMPO / 60000} minutos sin actividad, al cumplir ${MAX_CONEXION / 3600000} horas de conexión o al actualizar la página.`;
+      pill.classList.toggle("off", r <= 120000);
+      if (r <= 0) return window.SCCAD_SALIR(rMax <= rIna ? `La sesión alcanzó el tiempo máximo de conexión (${MAX_CONEXION >= 36e5 ? MAX_CONEXION / 36e5 + " horas" : Math.round(MAX_CONEXION / 6e4) + " minutos"}). Ingrese de nuevo.` : "Sesión cerrada por inactividad. Ingrese de nuevo.");
+      if (r <= 60000) { avisado = true; av.hidden = false; av.querySelector("#sesAvP").textContent = rMax <= rIna ? `Se cumple el tiempo máximo de conexión: la sesión se cierra en ${fmt(r)}. Guarde lo que esté haciendo.` : `Por inactividad, la sesión se cierra en ${fmt(r)}.`; av.querySelector("#sesAvB").hidden = rMax <= rIna; }
+    };
+    tic(); setInterval(tic, 1000);
     $("#gate").remove(); document.body.classList.remove("bloqueado");
     const sc = document.createElement("script"); sc.textContent = src + "\n//# sourceURL=sccad-app.js"; document.body.appendChild(sc);
   }
 
-  const ses = ss.get("sccad-ses");
-  if (ses && Date.now() - ses.t < TIEMPO) { abrir(ses); return; }
-  if (ses) { ss.del("sccad-ses"); ss.set("sccad-msg", "Sesión cerrada por inactividad. Ingrese de nuevo."); }
+  /* Actualizar, reabrir o volver a la página con el botón Atrás cierra la sesión: siempre se pide de nuevo la contraseña */
+  addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
+  const previa = ss.get("sccad-ses");
+  if (previa) { ss.del("sccad-ses"); ss.set("sccad-msg", "La sesión se cerró porque la página se actualizó. Ingrese de nuevo."); }
   pintarEstado();
   $("#gVer").onclick = () => { const i = $("#gClave"), v = i.type === "password"; i.type = v ? "text" : "password"; $("#gVer").textContent = v ? "Ocultar" : "Mostrar"; $("#gVer").setAttribute("aria-pressed", v); };
   $("#gForm").onsubmit = async e => {
