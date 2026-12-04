@@ -28,36 +28,45 @@ a{color:var(--g2);text-underline-offset:3px}button,input,select,textarea{font:in
 </head>
 <body class="bloqueado">
 <style>body.bloqueado>.tape,body.bloqueado>.top,body.bloqueado>.navM,body.bloqueado>main{display:none}
-.gate{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--bg)}
-.gate-l{position:relative;overflow:hidden;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(24px,4vw,56px) clamp(24px,4vw,56px) 70px}
-.gate-l::after{content:"";position:absolute;inset:auto 0 0 0;height:24px;background:repeating-linear-gradient(-45deg,var(--y) 0 18px,#000 18px 36px)}
-.gate-marca{display:flex;gap:14px;align-items:center}.gate-marca svg{flex:none}
-.gate-marca b{display:block;font:900 clamp(30px,3.6vw,44px)/1 Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:125%}.gate-marca b i{color:var(--y);font-style:normal}
-.gate-marca span{display:block;color:#b9b8b2;font-size:14px;margin-top:6px}
-.sello{align-self:flex-start;margin-inline-start:8px;max-width:calc(100% - 24px);border:5px solid var(--y);box-shadow:inset 0 0 0 4px #000,inset 0 0 0 7px var(--y);color:var(--y);padding:22px 30px 20px;transform:rotate(-5deg);font:900 clamp(30px,3.5vw,52px)/.92 Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:122%;text-transform:uppercase}
-.sello small{display:block;margin-top:12px;font:600 clamp(13px,1.2vw,15px)/1.35 "IBM Plex Mono",monospace;text-transform:none}
-.gate-hechos{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:15px;color:#dcdbd6;max-width:52ch}
-.gate-hechos li{display:flex;gap:11px;align-items:baseline}.gate-hechos li::before{content:"";flex:none;width:10px;height:10px;background:var(--y)}
-.gate-r{width:100%;max-width:540px;justify-self:center;align-self:center;padding:clamp(28px,5vw,64px) clamp(20px,4vw,48px)}
-.gate-r h1{font-size:clamp(34px,3.8vw,48px)}.gate-r .lead{color:var(--mut);margin:10px 0 26px}
+.gate{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--bg)}
+.gate-l{background:#000;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:clamp(28px,4.5vw,64px);border-inline-end:4px solid var(--y)}
+.gate-emp{display:flex;align-items:baseline;gap:12px;padding-bottom:18px;border-bottom:1px solid #2c2c2c}
+.gate-emp b{font:900 clamp(30px,3.2vw,40px)/1 Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:118%;color:var(--y);letter-spacing:.02em}
+.gate-emp span{font:500 clamp(17px,1.6vw,21px)/1.2 Archivo,Arial,sans-serif;color:#f1f0ec}
+.gate-centro{max-width:460px}
+.gate-escudo{display:block;margin-bottom:22px}
+.gate-tit{font:800 clamp(32px,3.4vw,46px)/1.05 Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:108%;color:#fff;margin:0}
+.gate-sub{margin:14px 0 0;padding-top:14px;border-top:3px solid var(--y);width:fit-content;color:#c9c8c2;font-size:15px;line-height:1.5}
+.gate-hechos{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:14.5px;color:#cfcec8;max-width:54ch}
+.gate-hechos li{display:flex;gap:11px;align-items:baseline}.gate-hechos li::before{content:"";flex:none;width:7px;height:7px;background:var(--y);transform:translateY(-1px)}
+.gate-pie{margin:0;font-size:13px;color:#8f8e88}
+.gate-r{width:100%;max-width:520px;justify-self:center;align-self:center;padding:clamp(28px,5vw,64px) clamp(20px,4vw,48px)}
+.gate-marca2{margin:0 0 18px;font-size:13px;color:var(--mut)}.gate-marca2 b{font:900 15px Archivo,Arial,sans-serif;font-stretch:125%;color:var(--ink)}.gate-marca2 i{font-style:normal;color:light-dark(#B07D00,#FEBC11)}
+.gate-r h1{font-size:clamp(32px,3.4vw,44px)}.gate-r .lead{color:var(--mut);margin:10px 0 26px}
 .gate-pw{display:flex}.gate-pw input{flex:1}.gate-pw button{flex:none;min-height:44px;padding:0 14px;border:1.5px solid light-dark(#8e8d87,#4a4a4a);border-inline-start:0;background:var(--soft);color:var(--ink);font:700 14px Archivo,Arial,sans-serif;cursor:pointer}
-#gBtn{width:100%;margin-top:20px;min-height:54px;font-size:17px}
+#gBtn{width:100%;margin-top:20px;min-height:52px;font-size:17px}
 .gate-msg{min-height:24px;margin:16px 0 6px;font-weight:600}.gate-msg.malo{color:var(--bad)}
 .gate noscript{display:block;margin-top:12px;color:var(--bad);font-weight:700}
-@media(max-width:820px){.gate{grid-template-columns:minmax(0,1fr)}.gate-l{padding-bottom:52px}.sello{font-size:32px;padding:14px 20px}.gate-hechos{font-size:14px}}
+@media(max-width:820px){.gate{grid-template-columns:minmax(0,1fr)}.gate-l{border-inline-end:0;border-bottom:4px solid var(--y);gap:20px}.gate-escudo{width:46px;height:52px;margin-bottom:14px}.gate-hechos{font-size:14px}}
 </style>
 <div id="gate" class="gate">
   <section class="gate-l">
-    <div class="gate-marca"><svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" fill="none" stroke="#FEBC11" stroke-width="3"/><rect x="9" y="9" width="22" height="22" fill="#FEBC11"/><path d="M13 16h14M13 20h14M13 24h9" stroke="#000" stroke-width="2.4"/></svg><div><b>SC<i>/</i>CAD</b><span>Sistema de Correspondencia · Centro de Administración Documental</span></div></div>
-    <div class="sello">Acceso<br>restringido<small>Solo personal autorizado del CAD</small></div>
+    <div class="gate-emp"><b>ATS</b><span>Gestión Documental</span></div>
+    <div class="gate-centro">
+      <svg class="gate-escudo" width="64" height="72" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 6 13v19c0 17 11 30 26 37 15-7 26-20 26-37V13Z" fill="none" stroke="#FEBC11" stroke-width="3"/><rect x="21" y="33" width="22" height="17" fill="none" stroke="#FEBC11" stroke-width="3"/><path d="M25 33v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#FEBC11" stroke-width="3"/><path d="M32 39v5" stroke="#FEBC11" stroke-width="3"/></svg>
+      <h2 class="gate-tit">Acceso restringido</h2>
+      <p class="gate-sub">Sistema de Correspondencia SC/CAD<br>Centro de Administración Documental</p>
+    </div>
     <ul class="gate-hechos">
       <li>El aplicativo está cifrado con AES-256: sin una contraseña válida no se puede leer ni ejecutar.</li>
-      <li>La contraseña nunca sale de este equipo; se verifica con 600.000 iteraciones de PBKDF2.</li>
+      <li>La contraseña se verifica en este equipo con 600.000 iteraciones de PBKDF2 y nunca viaja por internet.</li>
       <li>Cinco intentos fallidos bloquean el ingreso durante 5 minutos.</li>
-      <li>La sesión se cierra sola tras 15 minutos sin actividad y al cerrar la pestaña.</li>
+      <li>La sesión se cierra tras 15 minutos sin actividad y al cerrar la pestaña.</li>
     </ul>
+    <p class="gate-pie">© 2026 ATS Gestión Documental · Uso exclusivo de personal autorizado.</p>
   </section>
   <form class="gate-r" id="gForm" autocomplete="on">
+    <p class="gate-marca2"><b>SC<i>/</i>CAD</b> · ATS Gestión Documental</p>
     <h1>Ingreso seguro</h1>
     <p class="lead">Use las credenciales que le asignó el administrador del CAD.</p>
     <label class="f">Usuario<input id="gUsuario" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
@@ -71,7 +80,7 @@ a{color:var(--g2);text-underline-offset:3px}button,input,select,textarea{font:in
 </div>
 
 <style>
-.tape{height:6px;background:repeating-linear-gradient(-45deg,var(--y) 0 12px,#000 12px 24px)}
+.tape{height:4px;background:var(--y)}
 .top{background:#000;color:#fff}
 .bar1{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px max(2vw,14px) 8px}
 .brand{display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none}
@@ -102,7 +111,7 @@ html{scroll-padding-top:70px}
 <div class="tape" aria-hidden="true"></div>
 <header class="top">
   <div class="bar1">
-    <a class="brand" href="#tablero" aria-label="SC-CAD, ir al tablero"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" fill="none" stroke="#FEBC11" stroke-width="3"/><rect x="9" y="9" width="22" height="22" fill="#FEBC11"/><path d="M13 16h14M13 20h14M13 24h9" stroke="#000" stroke-width="2.4"/></svg><span><b>SC<i>/</i>CAD</b><small>Sistema de Correspondencia · Cliente COMCEL S.A.</small></span></a>
+    <a class="brand" href="#tablero" aria-label="SC-CAD, ir al tablero"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" fill="none" stroke="#FEBC11" stroke-width="3"/><rect x="9" y="9" width="22" height="22" fill="#FEBC11"/><path d="M13 16h14M13 20h14M13 24h9" stroke="#000" stroke-width="2.4"/></svg><span><b>SC<i>/</i>CAD</b><small>ATS Gestión Documental · Cliente COMCEL S.A.</small></span></a>
     <div class="ctx">
       <label class="csel">Ventanilla<select id="selVent" aria-label="Ventanilla activa"></select></label>
       <label class="csel" id="wrapRol">Perfil<select id="selRol" aria-label="Perfil"></select></label>
